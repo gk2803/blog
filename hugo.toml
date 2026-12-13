@@ -1,6 +1,6 @@
 baseURL = "https://www.kiriazidis.com/"
 languageCode = "en-us"
-title = "test"
+title = "Jottings"
 theme = 'nostyleplease'
 
 [caches]
