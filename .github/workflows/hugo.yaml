@@ -120,7 +120,7 @@ jobs:
         run: |
           python3 scripts/listenbrainz.py
         continue-on-error: true
-	
+
       - name: Build
         run: |
           echo "Building the project..."
