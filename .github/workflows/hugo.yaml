@@ -13,6 +13,8 @@ on:
     branches:
       - master
   workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *'
 permissions:
   contents: read
   pages: write
@@ -112,6 +114,13 @@ jobs:
           key: hugo-${{ github.run_id }}
           restore-keys: hugo-
 
+      - name: Fetch ListenBrainz statistics
+        env:
+          LISTENBRAINZ_USERNAME: ${{ vars.LISTENBRAINZ_USERNAME }}
+        run: |
+          python3 scripts/listenbrainz.py
+        continue-on-error: true
+	
       - name: Build
         run: |
           echo "Building the project..."
