@@ -1,0 +1,512 @@
+{
+  "username": "rqd3",
+  "listen_count": 32880,
+  "recent_tracks": [
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797962409,
+      "recording_msid": "1929169f-98af-4ea1-b0e5-768c66c30693",
+      "track_metadata": {
+        "additional_info": {
+          "lastfm_artist_mbid": "b7539c32-53e7-4908-bda3-81449c367da6",
+          "lastfm_release_mbid": "00309c41-3bd8-44f6-93e6-a04e2766a6b8",
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "Lana Del Rey",
+        "mbid_mapping": {
+          "artist_mbids": [
+            "b7539c32-53e7-4908-bda3-81449c367da6"
+          ],
+          "artists": [
+            {
+              "artist_credit_name": "Lana Del Rey",
+              "artist_mbid": "b7539c32-53e7-4908-bda3-81449c367da6",
+              "join_phrase": ""
+            }
+          ],
+          "caa_id": 11547633135,
+          "caa_release_mbid": "3c506edb-a0fd-4a6e-9111-743dce63e4d0",
+          "recording_mbid": "8c712e50-1822-4caf-9eb1-6d9cf6f8556f",
+          "recording_name": "Summertime Sadness",
+          "release_group_mbid": "4b16a1bc-8644-48ae-9b3e-8ae36aa30cfc",
+          "release_mbid": "b8861fc7-75ed-415a-bd52-c6d8e10662ae",
+          "url_rels": [
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/64v8oO6RE2MQ3i83lAhudS"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://www.youtube.com/watch?v=fRQg_9ulGuI"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://www.deezer.com/track/2135230267"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://music.youtube.com/watch?v=fRQg_9ulGuI"
+            },
+            {
+              "type": "streaming",
+              "url": "https://tidal.com/track/274871679"
+            }
+          ]
+        },
+        "release_name": "Born to Die",
+        "track_name": "Summertime Sadness"
+      },
+      "user_name": "rqd3"
+    },
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797962215,
+      "recording_msid": "2ebc3a1c-4e86-41d6-a4cd-f64260f70284",
+      "track_metadata": {
+        "additional_info": {
+          "lastfm_artist_mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+          "lastfm_track_mbid": "402faa7f-de97-47dc-be28-585a6889b8cd",
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "Doechii",
+        "mbid_mapping": {
+          "artist_mbids": [
+            "9f75277c-b283-4846-ac8c-f932255cd0ac"
+          ],
+          "artists": [
+            {
+              "artist_credit_name": "Doechii",
+              "artist_mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+              "join_phrase": ""
+            }
+          ],
+          "caa_id": 39753879277,
+          "caa_release_mbid": "3fb6474f-097c-4d13-8208-56e509d3b794",
+          "recording_mbid": "bc363c61-ad29-4416-bb00-68879bed4fae",
+          "recording_name": "Crazy",
+          "release_group_mbid": "b349c612-b94e-4a0b-bbe5-2c675e138b50",
+          "release_mbid": "3fb6474f-097c-4d13-8208-56e509d3b794"
+        },
+        "release_name": "Crazy",
+        "track_name": "Crazy"
+      },
+      "user_name": "rqd3"
+    },
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797961938,
+      "recording_msid": "27c433fa-fe15-4526-837e-e6ad78123722",
+      "track_metadata": {
+        "additional_info": {
+          "lastfm_release_mbid": "8226bab8-3156-49c3-9860-7a5ce0199f80",
+          "lastfm_track_mbid": "1a774967-444d-42de-aa65-b6160d1205e4",
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "Sam Smith & Kim Petras",
+        "mbid_mapping": {
+          "artist_mbids": [
+            "5a85c140-dcf9-4dd2-b2c8-aff0471549f3"
+          ],
+          "artists": [
+            {
+              "artist_credit_name": "Sam Smith",
+              "artist_mbid": "5a85c140-dcf9-4dd2-b2c8-aff0471549f3",
+              "join_phrase": ""
+            }
+          ],
+          "caa_id": 34731061885,
+          "caa_release_mbid": "3e71cf18-6de3-44d2-aa84-57d59f8d97b8",
+          "recording_mbid": "1a774967-444d-42de-aa65-b6160d1205e4",
+          "recording_name": "Unholy",
+          "release_group_mbid": "9594b876-3c1f-4f20-91d1-1aa680d5a85f",
+          "release_mbid": "efc4ec0b-670c-449b-9a89-08afa261a4c0",
+          "url_rels": [
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/1fuKZxUlFNWmtRUCfwEYiN"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://www.deezer.com/track/2842381362"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://music.youtube.com/watch?v=8VKD-IlvibI"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://www.deezer.com/track/2319592945"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/0Wmuk2Y7UYZF0YWtj2jg1D"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/3yytd6DnadlL5DlYAcY6JA"
+            },
+            {
+              "type": "streaming",
+              "url": "https://tidal.com/track/368782643"
+            },
+            {
+              "type": "streaming",
+              "url": "https://tidal.com/track/297765275"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://www.deezer.com/track/2307749485"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/1vgUeLQPQerLWqgSoJatz4"
+            },
+            {
+              "type": "streaming",
+              "url": "https://tidal.com/track/298886834"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/6MyvZ7KxIHaCaBgzHYnWG5"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://www.deezer.com/track/3067393571"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/4yQOwE5rU6daLa9f3vRC53"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/2rrGohnZ7zmwyfXLqUehRb"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/24HZwZHQQkGQdUAtcd5pBo"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/45k464UpQnXMVgxs3ykjHQ"
+            }
+          ]
+        },
+        "release_name": "Unholy",
+        "track_name": "Unholy"
+      },
+      "user_name": "rqd3"
+    },
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797961758,
+      "recording_msid": "0a9115a9-9341-4968-8759-692cd88bb9c0",
+      "track_metadata": {
+        "additional_info": {
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "Sampa the Great",
+        "mbid_mapping": {
+          "artist_mbids": [
+            "9d79c790-9897-464e-aef0-db5bd3290f00",
+            "6bd9834d-b756-40a9-9432-5fde111cd442"
+          ],
+          "artists": [
+            {
+              "artist_credit_name": "Sampa the Great",
+              "artist_mbid": "9d79c790-9897-464e-aef0-db5bd3290f00",
+              "join_phrase": " feat. "
+            },
+            {
+              "artist_credit_name": "Mwanjé",
+              "artist_mbid": "6bd9834d-b756-40a9-9432-5fde111cd442",
+              "join_phrase": ""
+            }
+          ],
+          "caa_id": 43560029517,
+          "caa_release_mbid": "2790e713-52d3-4d74-8458-30173f58e290",
+          "recording_mbid": "033f9294-a50b-4e13-81ea-5ff0fe5b68b4",
+          "recording_name": "Can’t Hold Us",
+          "release_group_mbid": "889e0f13-43cd-446a-afe4-c5937960d3f3",
+          "release_mbid": "2790e713-52d3-4d74-8458-30173f58e290"
+        },
+        "track_name": "Can’t Hold Us"
+      },
+      "user_name": "rqd3"
+    },
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797961467,
+      "recording_msid": "01fd9848-3e52-4ee3-a950-029060f9a901",
+      "track_metadata": {
+        "additional_info": {
+          "lastfm_artist_mbid": "a9ee533f-8871-4f62-a6bb-91eb264abc90",
+          "lastfm_release_mbid": "36026c03-f5b7-4d74-8418-0a2692b910da",
+          "lastfm_track_mbid": "227c69b9-5a7c-4108-9c42-1109a8cf4ca9",
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "Fiona Apple",
+        "mbid_mapping": {
+          "artist_mbids": [
+            "a9ee533f-8871-4f62-a6bb-91eb264abc90"
+          ],
+          "artists": [
+            {
+              "artist_credit_name": "Fiona Apple",
+              "artist_mbid": "a9ee533f-8871-4f62-a6bb-91eb264abc90",
+              "join_phrase": ""
+            }
+          ],
+          "caa_id": 25960785041,
+          "caa_release_mbid": "51f08309-cfad-478b-a25d-ee61ba4acc26",
+          "recording_mbid": "fc8f9c7c-56a3-41ff-8bec-99de1977af2b",
+          "recording_name": "Relay",
+          "release_group_mbid": "882db6d8-e28b-46ba-8a30-277e86fbddf7",
+          "release_mbid": "958bdfd8-5a8f-42fe-9404-535688181736",
+          "url_rels": [
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/5hnOzmFuGltDDAm008jFDh"
+            }
+          ]
+        },
+        "release_name": "Fetch the Bolt Cutters",
+        "track_name": "Relay"
+      },
+      "user_name": "rqd3"
+    },
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797961361,
+      "recording_msid": "bdaf1f34-b828-476d-8953-077e6e0a9c67",
+      "track_metadata": {
+        "additional_info": {
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "The Chronicles Of Narnia",
+        "track_name": "THE CHRONICLES OF NARNIA: THE LION, THE WITCH AND THE WARDROBE"
+      },
+      "user_name": "rqd3"
+    },
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797961284,
+      "recording_msid": "b72b8305-9ec9-4cc5-8162-b6630f1d03c1",
+      "track_metadata": {
+        "additional_info": {
+          "lastfm_artist_mbid": "8e494408-8620-4c6a-82c2-c2ca4a1e4f12",
+          "lastfm_release_mbid": "144f4158-b247-4446-945f-a961891b6676",
+          "lastfm_track_mbid": "70edc908-6698-4ef0-b9fc-abbcb28453a9",
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "Lorde",
+        "mbid_mapping": {
+          "artist_mbids": [
+            "8e494408-8620-4c6a-82c2-c2ca4a1e4f12"
+          ],
+          "artists": [
+            {
+              "artist_credit_name": "Lorde",
+              "artist_mbid": "8e494408-8620-4c6a-82c2-c2ca4a1e4f12",
+              "join_phrase": ""
+            }
+          ],
+          "caa_id": 41850241983,
+          "caa_release_mbid": "af2ac6ac-258d-47a8-a42d-d5dad86e8a09",
+          "recording_mbid": "a5348ee2-c706-4288-928e-da0995475801",
+          "recording_name": "What Was That",
+          "release_group_mbid": "a3734ef9-80a8-40e0-8718-9eb39860ff4a",
+          "release_mbid": "75360533-e6bd-4b33-890c-26e53caef3b6",
+          "url_rels": [
+            {
+              "type": "streaming",
+              "url": "https://music.amazon.com/tracks/B0F5NZQ3XW"
+            },
+            {
+              "type": "streaming",
+              "url": "https://tidal.com/track/457031101"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://www.deezer.com/track/3531019691"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://music.youtube.com/watch?v=HmxMvVEIiw0"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/2jNyiavSywmA472t2m6ZBz"
+            }
+          ]
+        },
+        "release_name": "What Was That",
+        "track_name": "What Was That"
+      },
+      "user_name": "rqd3"
+    },
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797960387,
+      "recording_msid": "1dda7916-b14a-4cb6-bb06-722959369f15",
+      "track_metadata": {
+        "additional_info": {
+          "lastfm_artist_mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+          "lastfm_release_mbid": "3cd3e43d-01f2-4fc9-90ed-08edfa9300ab",
+          "lastfm_track_mbid": "43d7be59-74d3-409f-a8b8-59636354e64c",
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "Doechii",
+        "mbid_mapping": {
+          "artist_mbids": [
+            "9f75277c-b283-4846-ac8c-f932255cd0ac"
+          ],
+          "artists": [
+            {
+              "artist_credit_name": "Doechii",
+              "artist_mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+              "join_phrase": ""
+            }
+          ],
+          "caa_id": 41372594842,
+          "caa_release_mbid": "8ffd3b49-2101-44a0-b500-5a904bd62bb3",
+          "recording_mbid": "43d7be59-74d3-409f-a8b8-59636354e64c",
+          "recording_name": "Anxiety",
+          "release_group_mbid": "bb13ce80-b24b-4a9f-9bca-79f8743dc167",
+          "release_mbid": "3cd3e43d-01f2-4fc9-90ed-08edfa9300ab",
+          "url_rels": [
+            {
+              "type": "free streaming",
+              "url": "https://www.deezer.com/track/3531019651"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://music.youtube.com/watch?v=xZWbh0iz_WQ"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/0HVduDCuyjgdyTsCFyIHwb"
+            },
+            {
+              "type": "streaming",
+              "url": "https://tidal.com/track/457031097"
+            }
+          ]
+        },
+        "release_name": "Anxiety",
+        "track_name": "Anxiety"
+      },
+      "user_name": "rqd3"
+    },
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797960132,
+      "recording_msid": "1dda7916-b14a-4cb6-bb06-722959369f15",
+      "track_metadata": {
+        "additional_info": {
+          "lastfm_artist_mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+          "lastfm_release_mbid": "3cd3e43d-01f2-4fc9-90ed-08edfa9300ab",
+          "lastfm_track_mbid": "43d7be59-74d3-409f-a8b8-59636354e64c",
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "Doechii",
+        "mbid_mapping": {
+          "artist_mbids": [
+            "9f75277c-b283-4846-ac8c-f932255cd0ac"
+          ],
+          "artists": [
+            {
+              "artist_credit_name": "Doechii",
+              "artist_mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+              "join_phrase": ""
+            }
+          ],
+          "caa_id": 41372594842,
+          "caa_release_mbid": "8ffd3b49-2101-44a0-b500-5a904bd62bb3",
+          "recording_mbid": "43d7be59-74d3-409f-a8b8-59636354e64c",
+          "recording_name": "Anxiety",
+          "release_group_mbid": "bb13ce80-b24b-4a9f-9bca-79f8743dc167",
+          "release_mbid": "3cd3e43d-01f2-4fc9-90ed-08edfa9300ab",
+          "url_rels": [
+            {
+              "type": "free streaming",
+              "url": "https://www.deezer.com/track/3531019651"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://music.youtube.com/watch?v=xZWbh0iz_WQ"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/0HVduDCuyjgdyTsCFyIHwb"
+            },
+            {
+              "type": "streaming",
+              "url": "https://tidal.com/track/457031097"
+            }
+          ]
+        },
+        "release_name": "Anxiety",
+        "track_name": "Anxiety"
+      },
+      "user_name": "rqd3"
+    },
+    {
+      "inserted_at": 1798014603,
+      "listened_at": 1797959878,
+      "recording_msid": "1dda7916-b14a-4cb6-bb06-722959369f15",
+      "track_metadata": {
+        "additional_info": {
+          "lastfm_artist_mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+          "lastfm_release_mbid": "3cd3e43d-01f2-4fc9-90ed-08edfa9300ab",
+          "lastfm_track_mbid": "43d7be59-74d3-409f-a8b8-59636354e64c",
+          "submission_client": "ListenBrainz lastfm importer v2"
+        },
+        "artist_name": "Doechii",
+        "mbid_mapping": {
+          "artist_mbids": [
+            "9f75277c-b283-4846-ac8c-f932255cd0ac"
+          ],
+          "artists": [
+            {
+              "artist_credit_name": "Doechii",
+              "artist_mbid": "9f75277c-b283-4846-ac8c-f932255cd0ac",
+              "join_phrase": ""
+            }
+          ],
+          "caa_id": 41372594842,
+          "caa_release_mbid": "8ffd3b49-2101-44a0-b500-5a904bd62bb3",
+          "recording_mbid": "43d7be59-74d3-409f-a8b8-59636354e64c",
+          "recording_name": "Anxiety",
+          "release_group_mbid": "bb13ce80-b24b-4a9f-9bca-79f8743dc167",
+          "release_mbid": "3cd3e43d-01f2-4fc9-90ed-08edfa9300ab",
+          "url_rels": [
+            {
+              "type": "free streaming",
+              "url": "https://www.deezer.com/track/3531019651"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://music.youtube.com/watch?v=xZWbh0iz_WQ"
+            },
+            {
+              "type": "free streaming",
+              "url": "https://open.spotify.com/track/0HVduDCuyjgdyTsCFyIHwb"
+            },
+            {
+              "type": "streaming",
+              "url": "https://tidal.com/track/457031097"
+            }
+          ]
+        },
+        "release_name": "Anxiety",
+        "track_name": "Anxiety"
+      },
+      "user_name": "rqd3"
+    }
+  ],
+  "top_artists_month": [],
+  "top_artists_all_time": [],
+  "top_albums": [],
+  "top_tracks": [],
+  "updated_at": "2026-12-23T11:07:20.142820+00:00"
+}
