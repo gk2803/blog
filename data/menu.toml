@@ -19,8 +19,8 @@ title = "all posts"
   show_more_url = "posts"
 
 [[entries]]
-title = "music"
-url = "/music/"
+title = "/mu/"
+url = "/mu/"
 
 # [[entries]]
 # title = "posts by category"
