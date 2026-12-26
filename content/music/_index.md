@@ -1,4 +1,4 @@
 +++
-title = "Music"
+title = "/mu/"
 draft = false
 +++
