@@ -1,4 +1,3 @@
-<script>
 async function updateNowPlaying() {
     const element = document.getElementById("now-playing");
 
@@ -33,4 +32,3 @@ updateNowPlaying();
 
 // Refresh every 30 seconds.
 setInterval(updateNowPlaying, 30000);
-</script>
