@@ -121,6 +121,11 @@ jobs:
           python3 scripts/listenbrainz.py
         continue-on-error: true
 
+      - name: Fetch workout data
+        env:
+          WGER_API_KEY: ${{ secrets.WGER_API_KEY}}
+        run: python3 scripts/fetch_workouts.py
+        
       - name: Build
         run: |
           echo "Building the project..."
