@@ -22,6 +22,9 @@ title = "all posts"
 title = "/mu/"
 url = "/mu/"
 
+[[entries]]
+title = "/fit/"
+url = "/fit/"
 # [[entries]]
 # title = "posts by category"
 

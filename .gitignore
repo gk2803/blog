@@ -3,6 +3,7 @@
 /resources/_gen/
 /.hugo_build.lock
 /hugo_stats.json
+/data/workouts.json
 
 # Python
 __pycache__/

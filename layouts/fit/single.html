@@ -1,0 +1,63 @@
+{{ define "main" }}
+
+{{ $data := site.Data.workouts }}
+{{ $logs := where $data.logs "session" .Params.session_id }}
+
+<h1>{{ .Title }}</h1>
+
+<p>Total sets: {{ len $logs }}</p>
+
+{{/* Collect unique exercise IDs */}}
+{{ $exerciseIDs := slice }}
+
+{{ range $logs }}
+    {{ if not (in $exerciseIDs .exercise) }}
+        {{ $exerciseIDs = $exerciseIDs | append .exercise }}
+    {{ end }}
+{{ end }}
+
+{{/* Display a separate table for each exercise */}}
+{{ range $exerciseIDs }}
+
+    {{ $exerciseID := . }}
+    {{ $sets := where $logs "exercise" $exerciseID }}
+
+    <h2>{{ index $data.exercises (string $exerciseID) }}</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Set</th>
+                <th>Weight</th>
+                <th>Repetitions / Distance</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ range $i, $log := $sets }}
+            <tr>
+                <td>{{ add $i 1 }}</td>
+                <td>
+                    {{ if eq (int $log.weight_unit) 3 }}
+                        BW
+                    {{ else }}
+                        {{ $log.weight }} kg
+                    {{ end }}
+                </td>
+                <td>
+                    {{ printf "%g" (float $log.repetitions) }}
+                    {{ if eq (int $log.repetitions_unit) 8 }}
+                        m
+                    {{ else if eq (int $log.repetitions_unit) 3 }}
+                        sec
+                    {{ end }}
+                </td>
+            </tr>
+            {{ end }}
+        </tbody>
+    </table>
+
+{{ end }}
+
+<p><a href="{{ "/fit/" | relURL }}">Back to Fitness</a></p>
+
+{{ end }}

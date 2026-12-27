@@ -1,0 +1,93 @@
+{{ define "main" }}
+
+<h1>/fit/</h1>
+
+{{ with site.Data.workouts }}
+
+{{ $logs := .logs }}
+
+<h2>Personal Records</h2>
+
+{{ $lifts := slice
+    (dict "name" "Squat" "id" 1801)
+    (dict "name" "Bench Press" "id" 73)
+    (dict "name" "Deadlift" "id" 184)
+}}
+
+<table>
+    <thead>
+        <tr>
+            <th>Exercise</th>
+            <th>Weight</th>
+            <th>Reps</th>
+            <th>Workout</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{ range $lift := $lifts }}
+            {{ $bestWeight := 0.0 }}
+            {{ $bestReps := 0.0 }}
+            {{ $bestSession := "" }}
+
+            {{ range $logs }}
+                {{ if and
+                    (eq (int .exercise) $lift.id)
+                    (eq (int .weight_unit) 1)
+                    (eq (int .repetitions_unit) 1)
+                }}
+                    {{ $weight := float .weight }}
+                    {{ $reps := float .repetitions }}
+
+                    {{ if and (gt $reps 0)
+                        (or (gt $weight $bestWeight)
+                            (and (eq $weight $bestWeight)
+                                 (gt $reps $bestReps)))
+                    }}
+                        {{ $bestWeight = $weight }}
+                        {{ $bestReps = $reps }}
+                        {{ $bestSession = string .session }}
+                    {{ end }}
+                {{ end }}
+            {{ end }}
+
+            <tr>
+                <td>{{ $lift.name }}</td>
+
+                {{ if gt $bestReps 0 }}
+                    <td>{{ printf "%g" $bestWeight }} kg</td>
+                    <td>{{ printf "%g" $bestReps }}</td>
+                    <td>
+                        {{ with where $.RegularPages "Params.session_id" $bestSession }}
+                            {{ $page := index . 0 }}
+                            <a href="{{ $page.RelPermalink }}">
+                                {{ $page.Date.Format "2 Jan 2006" }}
+                            </a>
+                        {{ else }}
+                            —
+                        {{ end }}
+                    </td>
+                {{ else }}
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                {{ end }}
+            </tr>
+        {{ end }}
+    </tbody>
+</table>
+
+{{ end }}
+
+<h2>Workout Logs</h2>
+
+<ul>
+    {{ range .RegularPages.ByDate.Reverse }}
+        <li>
+            <a href="{{ .RelPermalink }}">
+                {{ .Date.Format "2 January 2006" }}
+            </a>
+        </li>
+    {{ end }}
+</ul>
+
+{{ end }}
