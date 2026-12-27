@@ -16,7 +16,7 @@ on:
   schedule:
     - cron: '0 * * * *'
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -140,6 +140,21 @@ jobs:
         with:
           path: ${{ runner.temp }}/.cache/hugo
           key: ${{ steps.cache-restore.outputs.cache-primary-key }}
+          
+      - name: Commit new workout posts
+        if: github.ref_type == 'branch' && github.ref_name == github.event.repository.default_branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -- content/fit/logs/
+
+          if git diff --cached --quiet -- content/fit/logs/; then
+            echo "No new workouts."
+          else
+            git commit -m "Sync wger workout logs" -- content/fit/logs/
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
