@@ -87,6 +87,12 @@ def fetch_all(endpoint):
 def main():
     sessions = fetch_all("workoutsession")
     logs = fetch_all("workoutlog")
+    logs.sort(
+        key=lambda log: (
+            datetime.fromisoformat(log["date"]),
+            log["id"],
+        )
+    )
     translations = fetch_all("exercise-translation")
 
     # Identify exercises present in the workout history.
