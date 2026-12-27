@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en-us"><head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=1313&amp;path=livereload" data-no-instant defer></script>
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta name="description" content="This write-up documents the analysis of a packet capture (pcap) and the
+extraction of a file transmitted through DNS queries. The analysis was
+originally part of a university project.
+The original repository, including the packet capture, is available
+on GitHub.
+Initial approach
+To read the packets.pcap, we use tshark, which is intended for
+network data analysis and packet capture.
+tshark -r packets.pcap
+We observe that all Ethernet frames contain packets performing DNS
+lookups to the address jz-n-bs.local.  In cases of data exfiltration
+through DNS, it is standard practice to split the data into many
+subdomains in order to fully exploit the maximum packet size (253
+ASCII characters, with a maximum length of 64 characters per
+subdomain).  This behavior is also reflected in our case.">  
+
+  <title>
+    
+      DNS Tunneling: Extracting a PNG from a PCAP
+    
+  </title>
+
+
+  <link rel="shortcut icon" type="image/x-icon" href="/" />
+  
+  
+  
+  <link rel="stylesheet" href="/css/main.18e297f9c7b534b566a0a070712181cc69b4f1155e1b8d1fe541304605c4f6ab7d7460a557a004bf67fd09787aef348cf619f6dd8d310362898a41b1465ddd4d.css" integrity="sha512-GOKX&#43;ce1NLVmoKBwcSGBzGm08RVeG40f5UEwRgXE9qt9dGClV6AEv2f9CXh67zSM9hn23Y0xA2KJikGxRl3dTQ==" />
+  
+</head>
+<body a="auto">
+        <main class="page-content" aria-label="Content">
+            <div class="w">
+                <div class="post-meta">
+                    <a href="/">..</a>
+
+                    <p>
+                        <time datetime="2025-09-17 00:00:00 &#43;0000 UTC">
+                            2025-09-17
+                        </time>
+                    </p>
+                </div>
+
+<article>
+    <h1>DNS Tunneling: Extracting a PNG from a PCAP</h1>
+
+    
+
+    <p>This write-up documents the analysis of a packet capture (<code>pcap</code>) and the
+extraction of a file transmitted through DNS queries. The analysis was
+originally part of a university project.</p>
+<p>The original repository, including the packet capture, is available
+<a href="https://github.com/gk2803/pcap_ctf">on GitHub</a>.</p>
+<h3 id="initial-approach">Initial approach</h3>
+<p>To read the packets.pcap, we use <em>tshark</em>, which is intended for
+network data analysis and packet capture.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tshark -r packets.pcap
+</span></span></code></pre></div><p>We observe that all Ethernet frames contain packets performing DNS
+lookups to the address jz-n-bs.local.  In cases of data exfiltration
+through <em>DNS</em>, it is standard practice to split the data into many
+subdomains in order to fully exploit the maximum packet size (253
+ASCII characters, with a maximum length of 64 characters per
+subdomain).  This behavior is also reflected in our case.</p>
+<p>We use  <em>tshark</em>  to isolate the requests that go <em>only</em> to the server.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>tshark -r packets.pcap -T fields -e dns.qry.name -e dns.resp.name -Y <span style="color:#e6db74">&#34;dns.flags.response == 0&#34;</span> &gt;&gt; queries
+</span></span></code></pre></div><p>Our reasoning is based on the <em>assumption</em> that the server’s responses do
+not affect the content of subsequent client queries.
+We finally get something like this
+<img src="data/filtering.png" alt="Tshark-filtering"></p>
+<p>In order to fully filter the file, we must strip every character and
+string that are not part of the queried subdomains — i.e. any
+character that is not a valid hexadecimal digit. Such characters, as
+are newlines (<code>\n</code>), dots (<code>.</code>), tabs (<code>\t</code>) and
+spaces. We must also remove the string that contains the domain name
+of the C2  authoritative DNS server, which is
+<code>jz-n-bs.local</code>.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat queries | sed <span style="color:#e6db74">&#39;s/\.jz-n-bs\.local//g&#39;</span> | tr -d <span style="color:#e6db74">&#39;\n\.\ \t&#39;</span> &gt;&gt; out.hex
+</span></span></code></pre></div><p><img src="data/character-deletion.png" alt="character-deletion"></p>
+<p>The final file <code>out.hex</code> has the form shown above. Next we read the
+ASCII representation of the data. If the transmitted data is not
+encrypted, we might recover a file signature (file magic number) or
+some plaintext that will help the analysis.</p>
+<p><img src="data/hex-to-binary.png" alt="hex-to-binary"></p>
+<p>Indeed, it appears that a <code>PNG</code> file is contained in the data — which
+checks out by the signature <code>89504e470d0a1a0a</code>. Notice that there are
+some extra bytes before the signature which must be removed in order
+to have a  valid <code>PNG</code> file. According to the <code>PNG</code> specification, the
+structure that denotes the end of file is:</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: right">chunk size</th>
+          <th style="text-align: center">chunk type</th>
+          <th style="text-align: center">chunk data</th>
+          <th style="text-align: center">crc</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: right">4 bytes</td>
+          <td style="text-align: center">4 bytes</td>
+          <td style="text-align: center">null</td>
+          <td style="text-align: center">4 bytes</td>
+      </tr>
+      <tr>
+          <td style="text-align: right"><code>0x00000000</code></td>
+          <td style="text-align: center"><code>0x49454e44</code></td>
+          <td style="text-align: center"></td>
+          <td style="text-align: center"><code>0xae426082</code></td>
+      </tr>
+  </tbody>
+</table>
+<p>The chunk type (we abusively call it “identifier” here) translates in
+ASCII to <code>IEND</code>.</p>
+<p><img src="data/eof.png" alt="End-of-file"></p>
+<p>The structure of the identifier &ndash;as shown above&ndash; does not have the
+correct form: the four zero bytes that specify size are missing and
+the first byte of the <code>IEND</code> identifier is wrong. Even though there
+are hints of a <code>PNG</code> document inside the transmitted data, there seems
+to be some sort of corruption in the transmitted data.</p>
+<h1 id="dnscat2">dnscat2</h1>
+<p>To continue the analysis we looked into the literature on tools used
+for DNS tunneling. The most common are <code>iodine</code> and <code>dnscat2</code>. While
+<code>iodine</code> specializes in tunneling IPv4 over DNS, <code>dnscat2</code> focuses on
+creating a Command and Control (C2) channel over DNS with optional
+encryption — making it a strong candidate for this attack.</p>
+<p>The main packet types in the <code>dnscat2</code> protocol are <code>syn</code>, <code>fin</code> and
+<code>msg</code>. The header of <code>msg</code> packets, which appear in the majority of
+packets, is 9 bytes and contains:</p>
+<table>
+  <thead>
+      <tr>
+          <th style="text-align: right">packet id</th>
+          <th style="text-align: center">message type</th>
+          <th style="text-align: center">session id</th>
+          <th style="text-align: right">initial sequence number</th>
+          <th style="text-align: right">options</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td style="text-align: right">2 bytes</td>
+          <td style="text-align: center">1 byte</td>
+          <td style="text-align: center">2 bytes</td>
+          <td style="text-align: right">2 bytes</td>
+          <td style="text-align: right">2 bytes</td>
+      </tr>
+  </tbody>
+</table>
+<p>Our initial approach did <strong>not</strong> account for this per-packet header,
+which explains the corrupted data. Assuming <code>dnscat2</code> was used, we
+adjust our approach by adding a step that removes the header bytes.</p>
+<hr>
+<h3 id="second-approach">Second approach</h3>
+<p>We again work with the <code>queries</code> file containing the unfiltered DNS
+request packets, and delete the first <strong>18 hexadecimal characters</strong> of
+each request</p>
+<blockquote>
+<p>Note: the <code>dnscat2</code>
+<code>msg</code> header is 9 bytes.</p>
+</blockquote>
+<p>Now, both the <code>PNG</code> signature and the <code>IEND</code> identifier are  valid.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>cat queries | cut -c 1-18 --complement | sed <span style="color:#e6db74">&#39;s/\.jz-n-bs\.local//g&#39;</span> | tr -d <span style="color:#e6db74">&#39;\n\.\ \t&#39;</span> | xxd -r -p &gt; out.bin
+</span></span><span style="display:flex;"><span>cat out.bin | hexdump -C | head
+</span></span></code></pre></div><p><img src="data/2nd-approach.png" alt="2nd-approach"></p>
+<p>All that remains is to shift the first 8 bytes so the <code>PNG</code> signature
+is at the very start of the file. We can trivially use <code>dd</code> for the job:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>dd <span style="color:#66d9ef">if</span><span style="color:#f92672">=</span>out.bin of<span style="color:#f92672">=</span>flag.png bs<span style="color:#f92672">=</span><span style="color:#ae81ff">1</span> skip<span style="color:#f92672">=</span><span style="color:#ae81ff">8</span> <span style="color:#f92672">&amp;&amp;</span> open flag.png
+</span></span></code></pre></div><p>Flag is finally extracted</p>
+<p><img src="data/flag.png" alt="flag"></p>
+
+</article>
+
+            </div>
+        </main>
+    </body></html>

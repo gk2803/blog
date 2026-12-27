@@ -1,1 +1,22 @@
+# Hugo generated files
+/public/
+/resources/_gen/
+/.hugo_build.lock
+/hugo_stats.json
+
+# Python
+__pycache__/
+*.pyc
+/.venv/
+
+# Environment variables and credentials
+.env
+.env.local
+
+# Emacs temporary files
 *~
+\#*\#
+.\#*
+
+# OS-generated files
+.DS_Store
