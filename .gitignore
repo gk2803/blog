@@ -4,6 +4,7 @@
 /.hugo_build.lock
 /hugo_stats.json
 /data/workouts.json
+/data/listenbrainz.json
 
 # Python
 __pycache__/
