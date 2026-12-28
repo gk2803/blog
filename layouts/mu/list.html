@@ -34,17 +34,7 @@
 <p>Statistics not yet available.</p>
 {{ end }}
 
-<h2>Top artists of all time</h2>
 
-{{ with .top_artists_all_time }}
-<ol>
-  {{ range . }}
-  <li>{{ .artist_name }} ({{ .listen_count }} plays)</li>
-  {{ end }}
-</ol>
-{{ else }}
-<p>Statistics not yet available.</p>
-{{ end }}
 
 <p>
   <a href="https://listenbrainz.org/user/{{ .username }}/">
@@ -52,8 +42,8 @@
   </a>
 </p>
 
-{{ else }}
-<p>Listening data unavailable.</p>
+
+
 {{ end }}
 
 {{ end }}

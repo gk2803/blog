@@ -22,7 +22,7 @@ def sources(username):
     return [
         ("listen_count", f"{user}/listen-count", "count", {}),
         ("recent_tracks", f"{user}/listens", "listens", {"count": 10}),
-        ("top_artists_month", f"stats/{user}/artists", "artists", {"range": "month", "count": 10}),
+        ("top_artists_month", f"stats/{user}/artists", "artists", {"range": "this_month", "count": 10}),
         ("top_artists_all_time", f"stats/{user}/artists", "artists", {"range": "all_time", "count": 10}),
         ("top_albums", f"stats/{user}/releases", "releases", {"range": "all_time", "count": 10}),
         ("top_tracks", f"stats/{user}/recordings", "recordings", {"range": "all_time", "count": 10}),
